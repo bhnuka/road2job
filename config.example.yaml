@@ -1,6 +1,9 @@
 sheet_url: "https://docs.google.com/spreadsheets/d/REPLACE_ME/edit"
 sheet_worksheet: ""
 credentials_path: "credentials/service_account.json"
+skills_path: "skills.json"
+roles_path: "roles.json"
+resume_path: ""
 
 dedupe_fields:
   - url

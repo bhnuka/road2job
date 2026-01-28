@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Road2Job - Job Bot UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-text">
+          <p class="badge">Local setup</p>
+          <h1>Job Bot Setup</h1>
+          <p class="subtext">
+            Configure your sheet, credentials, resume, and search preferences. This UI
+            follows system light or dark mode automatically.
+          </p>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>Connections</h2>
+          <div class="field">
+            <label for="sheetUrl">Google Sheet URL</label>
+            <input id="sheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/..." />
+            <p class="hint">Paste the sharing URL for your sheet.</p>
+          </div>
+
+          <div class="field">
+            <label for="credentialsFile">Credentials JSON</label>
+            <div class="file-row">
+            <input id="credentialsFile" type="file" accept=".json" />
+              <button class="ghost" type="button" id="credentialsBrowse">Browse</button>
+            </div>
+            <p class="hint" id="credentialsHint">No file selected.</p>
+          </div>
+
+          <div class="field">
+            <label for="resumeFile">Resume</label>
+            <div class="file-row">
+            <input id="resumeFile" type="file" accept=".pdf,.docx,.txt" />
+              <button class="ghost" type="button" id="resumeBrowse">Browse</button>
+            </div>
+            <p class="hint" id="resumeHint">No file selected.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Skills</h2>
+          <p class="hint">Add up to 10 skills. Press Enter or comma to add.</p>
+          <div class="chips" id="skillsChips"></div>
+          <div class="chip-input">
+            <input id="skillsInput" type="text" placeholder="Add a skill" />
+            <button class="ghost" type="button" id="skillsAdd">Add</button>
+          </div>
+          <p class="counter" id="skillsCount">0 / 10</p>
+        </section>
+
+        <section class="card">
+          <h2>Target Roles</h2>
+          <p class="hint">Add up to 10 roles. Press Enter or comma to add.</p>
+          <div class="chips" id="rolesChips"></div>
+          <div class="chip-input">
+            <input id="rolesInput" type="text" placeholder="Add a role" />
+            <button class="ghost" type="button" id="rolesAdd">Add</button>
+          </div>
+          <p class="counter" id="rolesCount">0 / 10</p>
+        </section>
+
+        <section class="card">
+          <h2>Actions</h2>
+          <p class="hint">This UI is local only and stores settings into config.yaml.</p>
+          <div class="actions">
+            <button class="primary" type="button" id="saveConfig">Save Settings</button>
+            <button class="secondary" type="button" id="runDry">Run Dry-Run</button>
+            <button class="secondary" type="button" id="runNow">Run Now</button>
+          </div>
+          <div class="status" id="status">Ready.</div>
+          <pre class="output" id="output"></pre>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
