@@ -1,0 +1,45 @@
+sheet_url: "https://docs.google.com/spreadsheets/d/REPLACE_ME/edit"
+sheet_worksheet: ""
+credentials_path: "credentials/service_account.json"
+
+dedupe_fields:
+  - url
+
+min_score: 15
+
+default_location: ""
+default_work_type: "Remote"
+
+write_mode: "first_empty"
+notes_max_chars: 200
+
+roles:
+  - "Software Engineer"
+
+custom_keywords:
+  - "python"
+  - "aws"
+
+sources:
+  - name: "WeWorkRemotely"
+    type: "rss"
+    url: "https://weworkremotely.com/remote-jobs.rss"
+  - name: "Remotive"
+    type: "rss"
+    url: "https://remotive.com/feed"
+  - name: "Himalayas"
+    type: "rss"
+    url: "https://himalayas.app/rss"
+
+field_map:
+  title: "Role"
+  company: "Company Name"
+  location: "Location"
+  work_type: "Work Type"
+  url: "Link to Job Req"
+  source: "Source"
+  date_posted: "Date Posted"
+  date_added: "Date Added"
+  salary: "Salary"
+  summary: "Notes"
+  score: "Match Score"
